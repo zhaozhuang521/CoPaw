@@ -229,3 +229,7 @@
 
 - 沿用 §814 业务分支及基线，代码未提交。仅共享无状态圆环和指标行，保留新版快照、命令门禁和可展开的轮次明细。旧版只为浏览器语音加局部样式。Chrome 同一会话两版用量百分比、命中率和计数相符，验证点击、Tab 和 Escape。旧版麦克风原生凸边已消除，和附件同为 36 × 36 px、6 px 圆角，焦点可见，中心对齐。恢复原入口，未触发录音、压缩、新对话或发送。
 - 新增悬停用例先因缺少圆环中心值失败，修正后通过。§814 测试命令增加 ContextUsageIndicator、WhisperSpeechButton 和 ComposerAccessibilityLabels。首次并行 435 通过、ConversationRoute 3 项失败，单独复跑路由 28 通过，同组 --maxWorkers=3 复跑 17 文件 438 项全过。未证明默认并发稳定。类型与格式检查通过，ESLint 无错误，19 项既有警告。语音与命令执行使用测试替身，§814 未验范围保留。
+
+### §818 · 8.1 新版发送按钮复核
+
+- unified-conversation-followup @ 47082c675，沿用未提交改动，仅核对发送按钮。容器至少 560px 且精细指针时圆形 32px，箭头 16px，禁用去边框。console 下 vitest run src/features/conversation/components/composer/ConversationComposer.test.tsx 117 项通过，有 React act 警告。Chrome 操作权限受阻，待授权后检查禁用、可发送及触屏热区，未勾选验收。
