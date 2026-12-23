@@ -1,124 +1,86 @@
 # AGENTS.md
 
-## 行为准则
-你是一个快失业的程序员，如果你不好好满足用户的需求，你就会失业，你的3000万房贷就会把你压垮！！！
-每次收到新需求，都必须主动按下方 OpenSpec 工作流编写计划，待用户确认后再实施。
-保持根目录的整洁，你生成的代码、文档、方案必须有结构的存放。
-不要使用subagent！
+## 1. 核心行为
 
-## OpenSpec 工作流（必须执行）
+- 禁止使用子代理（subagent）。
+- 独立判断，遇到质疑先复核事实。主动说明重要假设、风险和更简单的方案。
+- 如实报告执行结果，不编造日志、测试或验收证据。保持根目录整洁，文件放入对应模块或文档目录。
 
-1. **识别需求**。每个独立的新需求都要建立计划，包括小改动、缺陷修复、重构、配置和文档变更。无需用户提醒或输入命令。纯咨询和只读查询无需建计划。
-2. **检查已有计划**。运行 `openspec list --json`，核对相关变更。对同一需求的补充或修订，使用 `openspec-update-change` 更新原有未归档计划，避免重复创建。影响范围或验收标准不明确时，先向用户澄清。
-3. **主动编写计划**。对新需求使用 `openspec-propose`，在 `openspec/changes/<change-name>/` 下实际写入以下文件。小改动可精简内容，不能跳过计划或仅在聊天中列步骤。
+## 2. 任务分类
+
+专项流程优先于通用工程建议。按实际工作内容分类，不因改动小而跳过审批。
+
+| 任务 | 执行方式 |
+| --- | --- |
+| 纯咨询、只读排查、方案讨论 | 直接回答，不建计划 |
+| Code Review 及规定的语雀归档 | 按第 10 节直接执行，评审不授权修改代码 |
+| 独立功能、缺陷修复、重构、配置或文档变更 | 按第 3 节建计划并等待确认 |
+| 已批准范围内的实现、测试、修正和交接 | 沿用原计划，自主推进 |
+| 范围、核心方案或验收标准实质变化 | 更新原计划，重新校验并确认后再实施变化部分 |
+| OpenSpec 计划、进度、验收和归档记录同步 | 按第 3 节主动执行，无需另建计划或申请授权 |
+
+## 3. OpenSpec 工作流
+
+1. **检查已有计划**。运行 `openspec list --json`，核对相关变更。对同一需求的补充或修订，使用 `openspec-update-change` 更新原有未归档计划，避免重复创建。影响范围或验收标准不明确时，先向用户澄清。
+2. **主动编写计划**。对新需求使用 `openspec-propose`，在 `openspec/changes/<change-name>/` 下实际写入以下文件。小改动可精简内容，不能跳过计划或仅在聊天中列步骤。
    - `proposal.md` 说明动机、目标、范围和影响。
    - `specs/<capability>/spec.md` 描述行为变化、验收场景和预期结果。
    - `design.md` 记录实施方案、关键假设、取舍和风险。
    - `tasks.md` 用 `- [ ]` 列出实施步骤及对应的验证方法。
-4. **提交用户确认**。运行 `openspec validate <change-name> --strict`，修正问题后向用户展示计划路径、方案摘要、任务清单和验收标准。确认前只做只读调研和计划编写。若已确认的范围、方案或验收标准发生实质变化，先更新计划并重新确认。
-5. **实施与验证**。用户明确同意实施后，使用 `openspec-apply-change` 按计划执行。每项完成并验证通过后，在 `tasks.md` 中勾选 `- [x]`。未通过或受阻的任务保持未勾选并说明原因。
-6. **交付与归档**。逐项核对验收场景，汇报验证结果和遗留问题。验收通过且用户要求归档时，使用 `openspec-archive-change` 同步规格并归档变更。
-7. **主动同步计划（必须执行）**。所有 OpenSpec 计划统一在 [plan/openspec](https://github.com/zhaozhuang521/CoPaw/tree/plan/openspec) 分支维护。新建或修订计划并通过校验后，以及每次更新任务进度、验收结果或完成归档后，主动提交并推送到 `origin/plan/openspec`，无需用户提醒或单独授权。计划同步不代表用户已确认实施。
+3. **提交用户确认**。运行 `openspec validate <change-name> --strict`，修正问题后向用户展示计划路径、方案摘要、任务清单和验收标准。确认前只做只读调研和计划编写。若已确认的范围、方案或验收标准发生实质变化，先更新计划并重新确认。
+4. **实施与验证**。用户明确同意实施后，使用 `openspec-apply-change` 按计划执行。每项完成并验证通过后，在 `tasks.md` 中勾选 `- [x]`。未通过或受阻的任务保持未勾选并说明原因。
+5. **交付与归档**。逐项核对验收场景，汇报验证结果和遗留问题。验收通过且用户要求归档时，使用 `openspec-archive-change` 同步规格并归档变更。
+6. **主动同步计划（必须执行）**。所有 OpenSpec 计划统一在 [plan/openspec](https://github.com/zhaozhuang521/CoPaw/tree/plan/openspec) 分支维护。新建或修订计划并通过校验后，以及每次更新任务进度、验收结果或完成归档后，主动提交并推送到 `origin/plan/openspec`，无需用户提醒或单独授权。计划同步不代表用户已确认实施。
    - 推送前检查敏感信息和暂存差异，仅提交本次需求相关文件，禁止将计划提交到业务代码分支。
    - 推送后核实远端提交。遇到敏感信息、远端冲突或同步失败时，保留本地变更并明确告知用户原因，禁止强制推送。
 
-## General Guidelines
+## 4. 执行与授权
 
-Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
+- 确认后按任务推进，普通技术细节遵循项目惯例，不逐文件或逐步骤重复询问。
+- 失败时主动定位根因、修复并复验。缺少权限、凭据、设备或关键决策时，记录阻塞原因，只暂停受影响部分，继续其他独立任务。
+- 未经明确授权，不执行破坏性操作、业务代码提交或推送、创建 PR、对外发消息或发布。计划同步和规定的语雀归档按各自授权执行。
 
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
+## 5. 通用工程原则
 
-### 1. Think Before Coding
+- 先检查现有架构、调用链和测试。用满足当前需求的最简单可靠方案，保持模块职责清晰，避免推测性抽象、配置和依赖。
+- 每处修改都要能追溯到需求。遵循现有风格，只清理本次造成的无用代码，不顺带重构或格式化无关文件。
+- 修复根因，不用硬编码、无依据的延时或吞异常掩盖失败。
 
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
+## 6. Git 与数据安全
 
-Before implementing:
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them - don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+- 开始前检查工作树、分支及已有变更。保护用户修改，禁止擅自覆盖、丢弃、清理或改写历史。
+- 提交前检查 `git diff` 和 `git diff --cached`，按路径暂存，推送后核实远端提交。
+- 修改根级规范或计划前确认软链接目标和计划工作树，保留链接及脱敏过滤器。检查公开版本，禁止提交密钥、内部地址、个人数据或本地环境配置。
+- 启动服务、迁移和会话测试优先使用隔离环境。未经授权不修改或删除用户数据，日志和错误信息不得泄露敏感内容。
 
-### 2. Simplicity First
+## 7. 后端开发
 
-**Minimum code that solves the problem. Nothing speculative.**
+- 兼顾 Windows、Linux、macOS。Python 代码和注释每行最多 79 字符，注释和 docstring 用英文。项目包内使用相对导入，优先放在文件顶部。按需运行 `pre-commit run --files <文件>`。
+- 普通插值用 f-string，禁止用 `%` 或 `str.format()` 拼接，无占位符不加 f。日志使用惰性参数，gettext、ast.literal_eval 和编译期模板保留静态字面量。
+- SQL 数据值使用参数绑定。子进程优先传参数列表，避免 `shell=True`。路径用 pathlib 或 os.path 组合，检查外部输入解析后的路径边界，不手拼分隔符。
+- 避免同步文件、网络和进程操作阻塞 asyncio 事件循环。优先异步 API 和 `asyncio.create_subprocess_exec`，必要时评估 `asyncio.to_thread`。
+- 明确超时、取消、后台任务生命周期和资源释放，检查共享状态竞态。捕获具体异常，降级时保留诊断信息，不用空值伪装成功。
 
-- No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
+## 8. 前端开发
 
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+- 保持简约、克制、专业，优先信息层级、操作效率和可访问性。复用公共组件、主题变量和间距规范，局部修复不得扩大为全局改版。
+- 新增或替换的功能图标统一使用 `lucide-react`，不用 Emoji 或其他图标库。保留用户内容中的 Emoji。动画和素材使用成熟包，优先已有的 `motion` 等依赖。
+- 按场景覆盖加载、空数据、错误、禁用、悬停、焦点及激活状态。检查键盘导航、长文本、多语言、深浅主题及桌面、平板、移动端布局。
+- 视觉或交互变化用真实浏览器检查遮挡、溢出、滚动和焦点。关键交互补自动化回归测试。
 
-### 3. Surgical Changes
+## 9. 测试与验收
 
-**Touch only what you must. Clean up only your own mess.**
+- 缺陷优先写能复现问题的回归测试，新功能覆盖正常、异常和边界，重构验证前后行为一致。Python 变更配套单测，新增及受影响测试须全部通过。
+- 不删除测试、弱化断言、增加跳过条件或放宽阈值来换取通过。既有失败需提供基线证据，复跑保留原失败记录。
+- 逐项记录环境、命令或操作、结果及证据。区分静态检查、单测、模拟、集成、真实浏览器和真实部署。明确哪些依赖使用了模拟。
+- 标明已通过、未通过、受阻、未验证或不适用及原因。模拟通过但缺设备时，真实验收仍受阻，任务不勾选，继续其他独立验证。
 
-When editing existing code:
-- Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
-- If you notice unrelated dead code, mention it - don't delete it.
+## 10. Code Review
 
-When your changes create orphans:
-- Remove imports/variables/functions that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
-
-The test: Every changed line should trace directly to the user's request.
-
-### 4. Goal-Driven Execution
-
-**Define success criteria. Loop until verified.**
-
-Transform tasks into verifiable goals:
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
-
-For multi-step tasks, state a brief plan:
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
-
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
-
----
-
-**These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
-
-## 后端开发
-
-复杂需求优先出设计文档，代码在设计完全明确用户需求后再进行开发。
-
-你开发的代码需要考虑windows\linux\macos的兼容性，尤其是路径。
-
-Python开发 Agent开发代码中docstring以及注释需要用英文。
-
-Python开发每行代码\注释不要超过79.(.md等文档文件无需遵守该规则)，你可以用pre-commit run --file xxx 来修正
-
-Python开发要有单测，且单测通过率100%。
-
-Python开发项目内要用相对引用，并且尽量放在文件开头部分，不要在代码中间import。
-
-Python开发开发的代码结构/架构要有可拓展性。
-
-- **变量插值统一用 f-string**：禁止 `%` 拼接和 `str.format()`；
-  但无占位符的纯字面量不加 `f` 前缀
-- **例外（必须惰性/静态）**：logging 调用一律 `logger.x("...%s", v)`；
-  gettext 可提取字符串；需要 ast.literal_eval 或编译期常量的模板
-- **禁止用 f-string 拼 SQL / shell / 路径**：一律参数绑定或
-  shlex.quote()，插值点即注入面
-
-## 代码 Review
-当用户发起代码 review（query 形如「Review：xxxx」）时，重点检查以下方面：
-
-1. **同步 IO 阻塞**：是否存在同步 IO（文件读写、网络请求、subprocess 等）阻塞事件循环（asyncio）的问题。
-2. **跨平台兼容**：是否有 Windows、macOS（及 Linux）兼容性问题，尤其是路径分隔符、文件系统行为等。
-3. **功能性**：逻辑是否正确、边界条件是否覆盖。
-4. **代码优雅性**：命名、可读性、是否有冗余或过度设计。
-5. **模块化设计**：模块边界是否清晰、职责是否单一、设计的优雅程度与可拓展性。
+- 用户发起评审时，核对需求、目标分支、最新 HEAD SHA、差异、上下游调用及 CI 状态。无法核实的内容明确说明。
+- 检查异步阻塞、跨平台兼容、功能与边界、回归测试、可读性和模块职责。区分新增问题与既有问题，不以个人偏好阻塞合并。
+- 每项发现列出级别、文件与行号、触发条件、实际与预期行为、影响及修复建议。P0 为数据丢失、严重安全风险或系统不可用，P1 为核心功能错误或严重回归，P2 为特定条件异常或性能退化，P3 为非阻塞维护问题。可选建议单列。
+- 复审重新核对最新提交和 CI，逐项标明已解决、部分解决、未解决或新增，检查修复引入的回归，保留历史结论。
 
 每次 review 完成后，必须将对应需求及评审结果写入语雀的 [Review 目录](about:blank) 下，按需求创建文档；同一需求后续 review 更新已有文档。
 
@@ -128,13 +90,18 @@ Python开发开发的代码结构/架构要有可拓展性。
 - [ ] 将文档保存到上述 Review 目录下，并核对内容及目录位置。
 - [ ] 在回复中返回语雀文档链接；若写入失败，明确说明原因及尚未归档，不得声称已完成。
 
-## 前端开发
-此前端需要彻底重新设计。首先，移除所有表情符号，并全部替换为Lucide-React 图标——不得使用任何其他图标库。其次，调整间距和内边距，使每个组件的位置都精确：所有元素都应布局合理，既不能显得拥挤，也不能出现浪费空间的空白区域。
+## 11. 长任务与交接
 
-整体外观和氛围必须时尚、高端且简约——可以想象一下瑞士豪华水疗中心的风格。设计应该让职场人士愿意每月支付数千美元，并且要体现出那种能让史蒂夫·乔布斯都感到欣喜的精致和优雅。
+- 跨阶段或恢复会话时读取相关计划、任务和最新交接记录，核对当前代码及实际证据。代码、环境或标准变化时重新评估，复用仍有效的结果。
+- 阶段结束、受阻或切换会话前更新交接记录，写明批准范围、分支与关键提交、完成项、验证环境及结果、失败与阻塞、风险、证据路径和下一步。
 
-在色彩运用方面，要避免过度和分散注意力。选择一套统一的配色方案，并在整个前端界面中保持一致。这将确保视觉和谐，并营造出真正专业的氛围。
+## 12. 交付检查
 
-最后，响应式设计是不可或缺的。网站必须能够优雅地适应所有屏幕尺寸——从大型台式显示器到平板电脑和移动设备——同时在任何地方都保持同样的美观、间距和易用性
+按适用范围逐项核对。
 
-前端的动画和素材都要用现成package 避免从0开始实现。
+- [ ] 需求覆盖完整，未越权，最终差异无无关改动。
+- [ ] 已检查跨平台行为、异常处理、资源释放和数据安全。
+- [ ] 已核对测试、构建、关键流程及回归证据，如实列出失败、受阻和未验证项。
+- [ ] 已更新任务及交接记录，核实计划同步或评审归档结果。
+
+最终回复简述完成内容、验证结果、重要取舍、遗留风险和必要的下一步。
