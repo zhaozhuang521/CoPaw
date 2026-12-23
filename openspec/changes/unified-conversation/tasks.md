@@ -328,3 +328,4 @@
 
 - unified-conversation-followup 工作区。Vitest conversation 与 ChatNext 56 文件 1361 通过，tsc、Prettier、git diff --check 通过。Chrome 原五轮桌面中文浅色目录定位，悬浮按钮显隐前后视口均为 974px，Enter 回最新后焦点落在末行。英文深色 820px、390px 检查居中及溢出，390px 触摸模拟按钮高 44px，未挡输入框，点击后隐藏。悬浮区域经过正文时可滚动移出。
 - 通过浏览器临时限制每页一轮触发较新页，模拟 503 后两个方向原位重试均恢复真实加载，重试宽度稳定。未改变后端分页和旧版交互，未提交业务代码。§828 真实长会话流式验收仍独立保留。
+- 交付更新：§828–829 及配套目录和菜单改动已提交并推送至 unified-conversation-followup，远端核实为 fe5dea7ce。§828 长会话真实流式验收仍待补。
