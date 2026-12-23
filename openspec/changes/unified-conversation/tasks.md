@@ -233,3 +233,8 @@
 ### §818 · 8.1 新版发送按钮复核
 
 - unified-conversation-followup @ 47082c675，沿用未提交改动，仅核对发送按钮。容器至少 560px 且精细指针时圆形 32px，箭头 16px，禁用去边框。console 下 vitest run src/features/conversation/components/composer/ConversationComposer.test.tsx 117 项通过，有 React act 警告。Chrome 操作权限受阻，待授权后检查禁用、可发送及触屏热区，未勾选验收。
+
+### §819 · 8.1 输入工具栏补充
+
+- [ ] 修正窄屏折叠及发送尺寸，补回归并运行组件测试。
+- [ ] 浏览器核验桌面及 320/375/390/430px、主题、焦点、开关、刷新与会话切换、发送状态及热区。

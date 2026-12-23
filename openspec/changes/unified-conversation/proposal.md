@@ -34,3 +34,5 @@
 ## Impact
 
 涉及 console 的 ChatNext、conversation、conversation-host、插件宿主，以及后端会话历史、工具协调器和 shell 结果。保留旧客户端唯一匹配兼容性。此次迁移仅生成计划和证据，不部署服务、不改变 API 或运行配置。
+
+补充：精简窄屏输入工具栏，避免展开设置时按钮移位，协调发送按钮与触控热区。
