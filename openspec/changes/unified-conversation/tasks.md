@@ -73,6 +73,7 @@
 - 8.4 实施（2026-12-24，`unified-conversation-followup @ fe5dea7ce` 未提交工作区）：按确认范围先补主聊天、只读视图和轮次边界回归，旧实现 3 项按预期失败；另复现工具合并后丢失手动展开。展示层仅合并同一可信轮次内连续成功的工具，正文、异常、未确认工具和思考步骤独立；摘要保留步骤数量和可信轮次耗时，逐工具保留配对、插件和手动展开。未改执行接口或旧版入口。
 - 8.4 Chrome：专用历史会话中，历史思考步骤开合和切换深色时保持展开，摘要纵坐标稳定在 668.42 px。另以隔离的合成记录渲染实际查看器，两条成功步骤维持原序、各 3.0 s，而摘要为 2 步、整轮 4.2 s；首条输入和输出可查，正文、运行、失败及尾部回复在组外可见。深色切换及合成输出完成后，手动展开保留，摘要仍在 47.50 px。未把合成更新当作真实模型流，也未以静态位置代替真实分页锚点验收。
 - 8.4 自动化：`npm run test:run -- <ExecutionViewer、ConversationTimeline、ConversationChrome、liveProjection> --maxWorkers=1 --silent --reporter=dot`，4 文件 348 项通过，含工具合并后保留手动展开、插件结果归属与历史窗口回归；`npx tsc -b --noEmit`、四个改动文件的 Prettier 和 ESLint 检查及 `git diff --check` 通过。
+- 8.4 全量前端回归：首次以 `--maxWorkers=1 --silent --reporter=dot` 运行，被 600 s 外层时限终止，未生成 Vitest 汇总；已用 `--maxWorkers=2 --silent --reporter=default` 和 20 分钟外层时限复跑，结果待记录。未放宽单项测试超时或断言。
 - 8.4 生产打包：`npx vite build --mode production --outDir <临时目录>` 退出码 0（2m 11s），有动态导入和 chunk 大小警告；未执行 `npm run build` 的 Monaco 样式、预压缩及首屏包体积校验链。
 - 8.4 待验：真实工具流、翻页期间的滚动锚点，以及实际审批、待输入与自动转后台倒计时的接入场景。8.4 保留未勾选，不进入下一项。
 
