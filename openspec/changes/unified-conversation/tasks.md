@@ -73,6 +73,7 @@
 
 - 8.3.1 验收（2026-12-24，业务基线 `unified-conversation-followup @ d76e5a51b`，实现尚未提交）：新版控制由外层执行行持有，详情按需加载；折叠或展开不重建控制。Vitest 关键回归覆盖单次提交、HTTP 请求受理不当成功、轮询与倒计时、插件详情、只读与终态隔离及老版齿轮/Banner。隔离的真实 Chrome（模拟状态与操作接口）在 1280 px 验证鼠标展开、键盘折叠和更多入口；390 px 视口、320 px 对话容器不溢出、不重叠，提交一次且不改变折叠状态，终态隐藏入口。新版完整浮层/提醒、后台状态对账以及真实长工具留给 8.3.2–8.3.4，此处不签收。
 - 8.3.1 回归复验（2026-12-24，同一业务基线）：扩大回归初次有 43 项只读用例失败；对照基线确认执行行提前加载后台监听器，改变了只读视图的翻译回退。运行控制改为按需加载，详情不等待控制模块；首个失败用例以原断言复验通过。Vitest 的 `ExecutionViewer`、`ConversationTimeline`、`ConversationChrome`、`ToolCardShell` 通过 323 项，`useToolCallControl` 单跑通过 10 项。改动文件 Prettier、ESLint 和 `git diff --check` 通过。隔离 Chrome 159 以模拟接口重跑新版 1280/390 px 路径，另验证独立老版工具壳的齿轮开合原 Banner，不改变详情折叠状态。该浏览器结果不作为真实后台执行证据。
+- 8.3.1 类型与构建复验（2026-12-24）：`tsc -b --noEmit` 和 `npm --prefix console run build` 均退出 0；Vite 2m 20s，Monaco 样式检查、资源预压缩和首屏包预算校验均完成。首屏初始包为 0.150 MiB 原始、0.046 MiB Brotli；保留 Vite 大 chunk 和 npm 用户配置警告。
 
 - 8.4 预验（2026-12-24，`unified-conversation-followup @ fe5dea7ce` 工作区）：现有 `ExecutionViewer`、`ConversationTimeline`、`ConversationChrome`、`liveProjection` 回归 4 文件 344 项通过；本机 Chrome 专用会话验证历史步骤浅色可展开、切换深色保留展开并可点击收起。未用本轮浏览器样本签收真实工具流、并行耗时或滚动锚点。
 - 8.4 未通过：用合成的同轮记录执行 `readHistoryRecords → projectProcessGroups`，`成功 → 成功 → 失败 → 成功` 和 `成功 → 正文 → 成功` 都各产出一个折叠组，与规格要求的分组边界不符。现有 `ExecutionViewer` 回归还明确要求折叠同轮中间正文；失败虽在摘要标记，具体步骤仍在组内。保留待办，不改业务代码。下一步先确认按 8.4 规格改变分组边界，再补失败回归并复验其余场景。
