@@ -70,6 +70,12 @@
 - 8.4 预验（2026-12-24，`unified-conversation-followup @ fe5dea7ce` 工作区）：现有 `ExecutionViewer`、`ConversationTimeline`、`ConversationChrome`、`liveProjection` 回归 4 文件 344 项通过；本机 Chrome 专用会话验证历史步骤浅色可展开、切换深色保留展开并可点击收起。未用本轮浏览器样本签收真实工具流、并行耗时或滚动锚点。
 - 8.4 未通过：用合成的同轮记录执行 `readHistoryRecords → projectProcessGroups`，`成功 → 成功 → 失败 → 成功` 和 `成功 → 正文 → 成功` 都各产出一个折叠组，与规格要求的分组边界不符。现有 `ExecutionViewer` 回归还明确要求折叠同轮中间正文；失败虽在摘要标记，具体步骤仍在组内。保留待办，不改业务代码。下一步先确认按 8.4 规格改变分组边界，再补失败回归并复验其余场景。
 
+- 8.4 实施（2026-12-24，`unified-conversation-followup @ fe5dea7ce` 未提交工作区）：按确认范围先补主聊天、只读视图和轮次边界回归，旧实现 3 项按预期失败；另复现工具合并后丢失手动展开。展示层仅合并同一可信轮次内连续成功的工具，正文、异常、未确认工具和思考步骤独立；摘要保留步骤数量和可信轮次耗时，逐工具保留配对、插件和手动展开。未改执行接口或旧版入口。
+- 8.4 Chrome：专用历史会话中，历史思考步骤开合和切换深色时保持展开，摘要纵坐标稳定在 668.42 px。另以隔离的合成记录渲染实际查看器，两条成功步骤维持原序、各 3.0 s，而摘要为 2 步、整轮 4.2 s；首条输入和输出可查，正文、运行、失败及尾部回复在组外可见。深色切换及合成输出完成后，手动展开保留，摘要仍在 47.50 px。未把合成更新当作真实模型流，也未以静态位置代替真实分页锚点验收。
+- 8.4 自动化：`npm run test:run -- <ExecutionViewer、ConversationTimeline、ConversationChrome、liveProjection> --maxWorkers=1 --silent --reporter=dot`，4 文件 348 项通过，含工具合并后保留手动展开、插件结果归属与历史窗口回归；`npx tsc -b --noEmit`、四个改动文件的 Prettier 和 ESLint 检查及 `git diff --check` 通过。
+- 8.4 生产打包：`npx vite build --mode production --outDir <临时目录>` 退出码 0（2m 11s），有动态导入和 chunk 大小警告；未执行 `npm run build` 的 Monaco 样式、预压缩及首屏包体积校验链。
+- 8.4 待验：真实工具流、翻页期间的滚动锚点，以及实际审批、待输入与自动转后台倒计时的接入场景。8.4 保留未勾选，不进入下一项。
+
 ## 续验记录
 
 当前证据截止 §789。[FC31 原始数据](evidence/fc31/) 覆盖隔离采样、请求瀑布、跨智能体和输入观测。
