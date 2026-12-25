@@ -495,3 +495,11 @@
 
 - 先复现前端缺时和后端字段缺失。首次将计时加到原固定字节样例导致 blocks 拆片断言失败，保留原预算和断言，独立增加带计时分片样例。pytest chats、runtime/test_envelope*、harnesses/test_workspace_routing 共 717 通过、5 跳过。Vitest ConversationTimeline、ExecutionSummary、ExecutionViewer、liveProjection 共 300 通过。项目 Black、Prettier、git diff --check、npm run build:prod 通过。
 - 隔离 Chrome、真实后端与模型替身，两轮刷新及切回 1.7 s、1.4 s 一致。拦截历史响应移除计时后 5 条只显示完成状态。首次跨页脚本假定全部轮次常驻、取到上一轮值及滚动节点失效，改为逐轮定位并等待分页完成。六轮实时、刷新向上翻页与重启隔离服务后切回副本均为 1.4、1.4、1.2、1.2、1.3、1.2 秒。切回时曾误点自动加载后消失的按钮，复测仅滚动并等待六条摘要。临时截图目录 copaw-833-run-k6x3nkmn、copaw-833-run-5woj83nz、copaw-833-run-ubh3ljcz。父项 8.4.2 仍需真实运行中重连。
+
+### §838 运行中断网与重连验证（8.4.2 部分未通过）
+
+2026-12-25，unified-conversation-followup @ 158d0fb74 加 §837 工作区。仅验证，未修改业务代码。隔离 Chrome、Vite、真实本地后端与流式模型替身。仅切换浏览器离线未断开已有流，改用本地 TCP 代理切断连接并离线约 3 秒，确认聊天请求报 ERR_INCOMPLETE_CHUNKED_ENCODING。未测试物理网络。
+
+- 恢复网络不点重连，观察至第 20 秒仍提示结果未确认，服务端 15029 ms，刷新后 15.0 s。临时截图 copaw-833-run-j8pvj5ti。
+- 另一次从观察 3.9 s 断开，恢复网络点击重连，出现第二次聊天请求，执行继续但摘要至第 12.5 秒仍只有运行状态，未恢复计时。先看到完成状态，终态到达后显示 15.1 s，服务端 15094 ms，刷新仍为 15.1 s。临时截图 copaw-833-run-hufmc3w4 的 2.png、8.png。
+- 定向 Vitest liveProjection.test.ts 的 drops interrupted turn observations 通过，现有测试要求清除中断的本地观察并禁止重放从零开始。下一步核对同轮响应身份和可信计时起点，补续计回归，不跨轮复用、不用重连时间充当起点。8.4.2 保持未勾选。
