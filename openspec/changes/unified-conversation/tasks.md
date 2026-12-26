@@ -613,3 +613,8 @@ unified-conversation-followup @ 158d0fb74 未提交工作区。按用户确认�
 - 首次整组 n9prod 53/54，已有会话刷新选区起点为 11，预期 10。增加同步检查，keyup 读取浏览器选区以覆盖 selectionchange 尚未到达的窗口。n9key 首次读取缺编辑器上下文，改用实例 read 后 n9key2 三项及最终整组通过。
 - Vitest 受影响 62 文件 1463/1463（n9reg3），含七种语言。n9build2 默认堆不足，停止重复默认构建，临时设置 Node 堆上限 8192 MiB 后 npm run build 含类型与首包检查通过（n9build4）。ESLint、Black、Ruff、git diff --check 通过。Prettier 除 ExecutionViewer.tsx 与基线相同的三处既有格式差异外通过，保留无关行。
 - 9.1–9.6 完成。未验证真实后端、部署、触屏或其他既有现场任务，后续按原清单继续。
+
+### §854 第 8.1 项录音补验（2026-12-26）
+- unified-conversation-followup @ 8ac9afffd 加第 9 节本地改动，沿用 §853 生产包。macOS、Vite preview、Playwright 启动隔离 Chrome 159.0.8154.113，使用浏览器虚拟音源和原生 MediaRecorder，沿用 test_chat_next_continuity 的 _open 模拟会话，转写接口模拟返回文本。未采集实际麦克风。
+- 1561、1280、1100、960、930、768、390 px，高 550 px，英文浅色和中文深色 14/14 通过。输入草稿后点击录音，取消未上传且保留草稿；Control+Shift+M 重录，停止后只上传一次，音频部分非空，文本回填成功。操作行和页面无横向溢出，停止和取消按钮中心命中。临时截图 uc854-{宽度}-{en或zh}.png。最初状态节点定位超时，改正 XPath 后复跑通过。
+- 英文桌面转写 503 和麦克风拒绝均显示对应错误并保留草稿，拒绝时无上传。首次权限参数无效，改用 microphone 后验证。仓库 plugins 未找到注册 sender.controls 的现成插件，仍缺真实输入栏插件与终端组合、物理麦克风及真实转写服务验证。8.1 保留未勾选，下一步使用可用的真实插件和隔离鉴权环境补验。未修改业务代码。
