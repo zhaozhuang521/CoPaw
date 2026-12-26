@@ -32,3 +32,8 @@ suite.log 覆盖 unit、plugins、e2e，20027 通过、109 跳过、6 失败、3
 已批准 4.1–4.5。codex/sync-conversation-181093888 从 742f0de94 隔离合并 181093888，未提交。五处冲突已处理，git ls-files -u 为空，git diff --cached --check 通过。后端 chats、媒体、Agent 专项 1305 通过、5 跳过。前端首轮 3122 通过、10 失败（9 项目录断言漏了明确传入的智能体，1 项新增预填），单独红测另复现混排错误。修正后复验中，临时日志 sync2py、sync2vit、sync2red。
 
 4.1 已完成。通过合并索引检查并保留两侧关键实现，包含 SDK 就绪、历史范围、工具计时、媒体路径及目录写入作用域。目录首轮 9 项均只差显式智能体参数，保留路径顺序断言并补测该参数。首次 npm run build 通过，待最终复验。
+
+### 4.3–4.4 回归与环境复验
+- macOS，npm ci 后运行 npm run test:run -- --maxWorkers=3，覆盖两套对话、project-directory、conversation 以及本轮上游新增和修改的前端测试，185 文件 3505 通过（sync2finalvit）。其后新增 Steer 专项先复现缺失时间，再在投影层按同会话同消息回填秒级时间并保留已有时间，6 文件 258 通过（sync2steerred、sync2check）。目录重试的 9 项已通过。新旧分页、分片、导航和展开相关测试通过。
+- Chromium 本地生产预览配模拟接口，pytest tests/test_chat_scroll_smoke.py。第一次缺隔离工作目录，配置后首轮 11 通过、1 项键盘滚动等待窗口超时，稳定构建下原样重跑全部 24 通过（sync2e2e2、sync2e2e3）。不推断超时根因。
+- Python 3.11 隔离 HOME、依赖状态和应用数据。python -m pytest -q 运行变更的 unit 文件和 console_chat_stop，2730 通过、21 跳过、5 失败。Azure 缺 msal，4 个插件恢复用例环境身份不符。临时安装 msal 并以绝对解释器路径重跑相关选择集，14 通过。变更的 integration 和 plugins 测试 253 通过、7 跳过、8 准备失败。隔离复制虚拟环境，按 local-llamacpp 要求升级 modelscope-hub 0.1.6 至 0.7.3 后，8 项均通过。临时日志 sync2py2、sync2retry、sync2py3、sync2local。分组有重叠，不累加，跳过项未验。Windows 路径为模拟。
