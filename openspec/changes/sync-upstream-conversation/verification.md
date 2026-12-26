@@ -37,3 +37,8 @@ suite.log 覆盖 unit、plugins、e2e，20027 通过、109 跳过、6 失败、3
 - macOS，npm ci 后运行 npm run test:run -- --maxWorkers=3，覆盖两套对话、project-directory、conversation 以及本轮上游新增和修改的前端测试，185 文件 3505 通过（sync2finalvit）。其后新增 Steer 专项先复现缺失时间，再在投影层按同会话同消息回填秒级时间并保留已有时间，6 文件 258 通过（sync2steerred、sync2check）。目录重试的 9 项已通过。新旧分页、分片、导航和展开相关测试通过。
 - Chromium 本地生产预览配模拟接口，pytest tests/test_chat_scroll_smoke.py。第一次缺隔离工作目录，配置后首轮 11 通过、1 项键盘滚动等待窗口超时，稳定构建下原样重跑全部 24 通过（sync2e2e2、sync2e2e3）。不推断超时根因。
 - Python 3.11 隔离 HOME、依赖状态和应用数据。python -m pytest -q 运行变更的 unit 文件和 console_chat_stop，2730 通过、21 跳过、5 失败。Azure 缺 msal，4 个插件恢复用例环境身份不符。临时安装 msal 并以绝对解释器路径重跑相关选择集，14 通过。变更的 integration 和 plugins 测试 253 通过、7 跳过、8 准备失败。隔离复制虚拟环境，按 local-llamacpp 要求升级 modelscope-hub 0.1.6 至 0.7.3 后，8 项均通过。临时日志 sync2py2、sync2retry、sync2py3、sync2local。分组有重叠，不累加，跳过项未验。Windows 路径为模拟。
+
+### 第二轮交接
+- 4.2 新版按已解析的智能体和会话共用旧版预填消费键，编辑器接受后标记，遇到已有草稿跳过。Markdown 按源位置区分价格与公式。补测带空格的数字公式先失败后通过（sync2mathred、sync2math）。价格判别采用有限前瞻，未穷举所有非标准数学排版。
+- 4.5 最终 13 文件 448 项通过（sync2last），npm run build 包含 TypeScript、生产打包、Monaco CSS、预压缩与首包检查，退出 0（sync2prod）。Chromium 加载最终生产预览，模拟会话、消息、智能体等 API。两入口均显示预填，键盘全选清空并刷新后为空，金额保持原文且仅一条公式可见，无页面异常或横向溢出。旧版另有隐藏渲染副本。初次模拟缺 agents、thinking 和目录字段导致错误，补齐响应后复验。浏览器未接真实模型。
+- 核对自动合并的会话存储、Agent 事件与前端入口，git diff --cached --check 通过，无未合并或未暂存差异。隔离候选分支 codex/sync-conversation-181093888 保持 742f0de94 合入 181093888 的待提交状态，384 文件已暂存。原业务分支未动，待授权后提交和推送。专项通过不替代真实部署、实体触屏、真实插件与跨智能体运行采样。
