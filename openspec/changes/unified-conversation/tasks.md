@@ -140,8 +140,8 @@
 - [x] 9.2 实现新版文本草稿与选区恢复，覆盖刷新、主动新建、跨智能体隔离、建聊迁移、预填竞争、发送成败和存储异常。
 - [x] 9.3 补齐 Steer 目录、时间与定位，验证分页、回执收敛、多次追加、同文不同消息和失效锚点。
 - [x] 9.4 补齐消息区键盘阅读，验证跟随、焦点、嵌套控件、滚动锚点和边界加载。
-- [ ] 9.5 映射并执行原版 24 项对应的新版 Chromium 场景，保留原版对照，逐项记录环境和失败复验。补测草稿与指令，覆盖桌面、窄屏、深浅主题、中英及翻译键。
-- [ ] 9.6 复跑受影响测试、类型检查、生产构建和差异检查，记录验收及未覆盖项，不代签既有现场任务。
+- [x] 9.5 映射并执行原版 24 项对应的新版 Chromium 场景，保留原版对照，逐项记录环境和失败复验。补测草稿与指令，覆盖桌面、窄屏、深浅主题、中英及翻译键。
+- [x] 9.6 复跑受影响测试、类型检查、生产构建和差异检查，记录验收及未覆盖项，不代签既有现场任务。
 
 ## 续验记录
 
@@ -606,3 +606,10 @@ unified-conversation-followup @ 158d0fb74 未提交工作区。按用户确认�
 - 已批准 9.1–9.6。unified-conversation-followup @ 8ac9afffd 本地工作区。新增路由、目录、回执与分组定位回归先失败后通过。新版浏览器专项采用 macOS、隔离工作目录、Chromium 与模拟 API。前端首次 1433 项通过，补测 104 项及分组定位 1 项通过，草稿提交与退出清理 4 项通过。分组有重叠，不累加。
 - 9.1 空闲和运行中切换、取消、返回、改选、重试及模型检查与建聊迟到场景分组通过。首轮模拟流提前结束，模拟头像和智能体数据缺字段，已按接口补齐。9.2 仅保存本标签页文本与选区，按工作区、智能体、会话或临时访问隔离。恢复新建草稿的取消路径曾丢失标识，修正后两种会话刷新、取消及主动新建通过。维持结果未知时不恢复为可重发草稿的既有契约。
 - 9.3 目录投影支持指令、可见回执和时间，按实际指令元素定位，避免误定位到整个回复。中英、深浅、桌面与窄屏 4 组浏览器定位通过。9.4 首轮键盘点击焦点、方向键、Home 补页失败，修复祖先匹配和异步滚动前锚点记录后分组通过。临时日志 n9red、n9navred、n9anchorred、n9vit、n9units2、n9submit、n9first 至 n9fifth、n9draft、n9steer。仍需整组复跑、静态检查和生产构建。
+
+### §853 第 9 节回归与交接（2026-12-26）
+- unified-conversation-followup @ 8ac9afffd 本地工作区，业务未提交。macOS 隔离目录，Vite preview 生产包，Chromium 无头浏览器、模拟 API。pytest 同跑 test_chat_next_continuity.py 和 test_chat_scroll_smoke.py，55/55 通过，无页面错误。逐项记录见本地 e2e/reports/test-report-20261226_180041.md 和临时日志 n9prod4。
+- 原版 24 项均通过。新版对应 test_next_ 用例均通过，switch_cancel 4、switch_retry 6、abandon 3、back 1、keyboard 2、old_window 1、live_arrow 1、older_focus 2、copy_end 1、tool_end 1、late_submission 2。额外通过 draft_refresh 2、draft_keyup_before_selectionchange 1、steer_directory 4（中英、深浅、390 与 1366 宽）。
+- 首次整组 n9prod 53/54，已有会话刷新选区起点为 11，预期 10。增加同步检查，keyup 读取浏览器选区以覆盖 selectionchange 尚未到达的窗口。n9key 首次读取缺编辑器上下文，改用实例 read 后 n9key2 三项及最终整组通过。
+- Vitest 受影响 62 文件 1463/1463（n9reg3），含七种语言。n9build2 默认堆不足，停止重复默认构建，临时设置 Node 堆上限 8192 MiB 后 npm run build 含类型与首包检查通过（n9build4）。ESLint、Black、Ruff、git diff --check 通过。Prettier 除 ExecutionViewer.tsx 与基线相同的三处既有格式差异外通过，保留无关行。
+- 9.1–9.6 完成。未验证真实后端、部署、触屏或其他既有现场任务，后续按原清单继续。
