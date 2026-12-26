@@ -2,6 +2,8 @@
 
 ## Context
 
+第二轮沿用隔离工作树和无自动提交合并。Chat/index 同时保留 SDK 就绪回调、运行同步和展开状态，sessionApi 核对分片与分页范围，避免双重拼接。SessionProjectDirectory 在重试后重新核验保存范围。react_agent 保留响应类型和上游消息块，chats/utils 兼容工具计时和 Windows 路径。分别检查两套编辑器和 Markdown 实际调用链，先复现再修复。以下为第一轮设计。
+
 基线为 a992723dc 与 d1132544491827ed94be3a850f164580b153b3a1。预检发现 15 个共同修改文件，4 个冲突。主线协调停止方法同时服务用户停止和后台任务终止，调用方都需核对。
 
 ## Goals / Non-Goals
