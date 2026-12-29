@@ -2,6 +2,8 @@
 
 ## 第三轮同步 2026-12-29
 
+- 5.4 尚未通过。npm --prefix console run test:run -- --maxWorkers=4 --silent=true --reporter=dot 首轮 805 文件中 802 通过，11539 项通过、2 项预期失败、9 项失败。单进程复跑 Sidebar.render、useBackgroundTaskWatcher、ConversationChrome 和 ChatNext，250 通过、8 失败。侧栏未复现。ConversationChrome 7 项因执行行第五参 row 被当成 runId，状态读取绕过单请求保护；useBackgroundTaskWatcher 1 项因直接查询恢复后仍保留 observationFailed。未修改上述模块。5.5、5.6 为新增待确认范围，待修复后重跑全量。
+
 - 5.3 最终生产包 TypeScript、Vite、Monaco CSS、预压缩和首包预算通过（初始 0.150 MiB，Brotli 0.046 MiB）。ESLint、Prettier 和差异检查通过。隔离工作目录，pytest tests/integration/session_messaging_browser.py 使用真实无头 Chromium、本机服务和模拟模型，4 项通过。新版删除后收起面板，依次展示两条排队消息；停止后同一上下文第二页看到两条暂停消息，恢复后原页显示结果。原版两种立即执行时序、刷新恢复和历史顺序通过。断线物化回放另由后端测试覆盖，未模拟真实网络中断。
 
 - 批准范围为 #9286 接续、防重复、双入口核查及回归。unified-conversation-followup 本地 2379053d7（d4c1dcc06 合入 6528d6f3d），业务修改未提交。
