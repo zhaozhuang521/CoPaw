@@ -28,6 +28,6 @@ Agent 保存由控制台自动化与后端共享校验覆盖，未在完整部�
 
 ## #9546 第四项追加验收
 
-- 已确认第 3 节。在 fix/9535-systemone-custom-provider 基线 ce8f4e69a 上单独映射地址异常。业务改动仍在本地，待授权提交。跨类型状态复用仍单独跟进。
+- 已确认第 3 节。在 fix/9535-systemone-custom-provider 基线 ce8f4e69a 上单独映射地址异常。四项修复及测试已推送，远端分支与 PR #9546 的 HEAD 均核实为 4d0174e33。新提交的 CI 结果尚未核实。跨类型状态复用仍单独跟进。
 - macOS / Python 3.11，FastAPI ASGI 临时配置和真实管理器，无外部模型请求。test_systemone_invalid_address 对 wrong 和括号不完整地址修复前均复现创建 400、编辑 500，修复后均为 400，名称与地址在内存和重新加载后不变，合法编辑 200、缺失服务 404。
 - python -m pytest -q -rs tests/unit/providers/test_provider_manager.py tests/unit/app/routers/test_providers*.py 两轮均 232 通过、1 跳过（文件系统不区分大小写）。默认 Black 与项目格式不同，按项目钩子 Black 79 列检查三个文件通过，git diff --check 通过。
