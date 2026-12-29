@@ -25,3 +25,9 @@ Agent 保存由控制台自动化与后端共享校验覆盖，未在完整部�
 - Node 24 / Vitest：设置、聊天选择器、Agent 模型设置、provider 接口契约及语言测试 36 文件、473 项通过。TypeScript 类型检查、修改文件的 Prettier 和仓库 Black 检查、`git diff --check` 通过。额外启动的全量 pytest 和 Vitest 分别超时，未取得全仓结果。
 - 隔离 Chrome / Vite：模型路由为 FastAPI 实现、注册本地测试插件并使用临时配置，非模型接口与 Agent 保存为模拟。聊天列表可搜索双协议服务、排除纯决策服务的旧聊天项；全局决策首次模拟 400 显示错误，重试保存无密钥本地模型并刷新保留；Agent 选择同一模型后验证发出的自动保存参数。前几次未完成的浏览器复验分别修正了模拟响应形状、列表搜索方式和自动保存等待；最终通过，临时服务已停止。未启动真实 llama.cpp 或接入真实厂商。
 - 非本轮范围：非法地址编辑的 500 返回码及主分支已有的跨模型类型验证状态复用。
+
+## #9546 第四项追加验收
+
+- 已确认第 3 节。在 fix/9535-systemone-custom-provider 基线 ce8f4e69a 上单独映射地址异常。业务改动仍在本地，待授权提交。跨类型状态复用仍单独跟进。
+- macOS / Python 3.11，FastAPI ASGI 临时配置和真实管理器，无外部模型请求。test_systemone_invalid_address 对 wrong 和括号不完整地址修复前均复现创建 400、编辑 500，修复后均为 400，名称与地址在内存和重新加载后不变，合法编辑 200、缺失服务 404。
+- python -m pytest -q -rs tests/unit/providers/test_provider_manager.py tests/unit/app/routers/test_providers*.py 两轮均 232 通过、1 跳过（文件系统不区分大小写）。默认 Black 与项目格式不同，按项目钩子 Black 79 列检查三个文件通过，git diff --check 通过。
