@@ -16,6 +16,10 @@ The system SHALL support dedicated custom SystemOne providers and optional model
 - **WHEN** 用户在全局或 Agent 保存自定义 SystemOne 决策模型并重载
 - **THEN** 运行时可解析该模型并向配置的决策端点发起调用
 
+#### Scenario: Invalid SystemOne address
+- **WHEN** 创建或编辑自定义 SystemOne 服务时提交无效地址，例如 `wrong`
+- **THEN** 两个接口均返回 HTTP 400 并提示地址错误，编辑失败后当前配置和重载后的配置均保持原值
+
 ### Requirement: Decision capability and verification
 The system SHALL restrict decision choices to capable providers and require a successful decision probe for live availability.
 
