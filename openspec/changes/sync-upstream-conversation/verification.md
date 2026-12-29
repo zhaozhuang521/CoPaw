@@ -2,6 +2,8 @@
 
 ## 第三轮同步 2026-12-29
 
+- 5.3 补验：macOS 用户 Chrome、本机开发服务、页面选择 Qwen4 Max，未拦截接口。分别新建会话。原版运行中 Ctrl+Enter 两条，暂停后刷新保留，继续后按页面位置顺序各回复一次，刷新一致。新版连续入队、删除末项、刷新历史均符合预期。停止后两项暂停，刷新展开可见，继续后立即收起，正文依序出现两条回复。收起时按钮未显示暂停数量。测试末段另有非脚本输入，页面出现三条追加失败回执，同期队列已清空，原因未确认，不能归为排队失败。未验证真实断网及回执丢失。保留此前全量失败结论。
+
 - 5.4 尚未通过。npm --prefix console run test:run -- --maxWorkers=4 --silent=true --reporter=dot 首轮 805 文件中 802 通过，11539 项通过、2 项预期失败、9 项失败。单进程复跑 Sidebar.render、useBackgroundTaskWatcher、ConversationChrome 和 ChatNext，250 通过、8 失败。侧栏未复现。ConversationChrome 7 项因执行行第五参 row 被当成 runId，状态读取绕过单请求保护；useBackgroundTaskWatcher 1 项因直接查询恢复后仍保留 observationFailed。未修改上述模块。5.5、5.6 为新增待确认范围，待修复后重跑全量。
 
 - 5.3 最终生产包 TypeScript、Vite、Monaco CSS、预压缩和首包预算通过（初始 0.150 MiB，Brotli 0.046 MiB）。ESLint、Prettier 和差异检查通过。隔离工作目录，pytest tests/integration/session_messaging_browser.py 使用真实无头 Chromium、本机服务和模拟模型，4 项通过。新版删除后收起面板，依次展示两条排队消息；停止后同一上下文第二页看到两条暂停消息，恢复后原页显示结果。原版两种立即执行时序、刷新恢复和历史顺序通过。断线物化回放另由后端测试覆盖，未模拟真实网络中断。
