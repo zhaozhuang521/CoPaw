@@ -9,8 +9,9 @@
 - 前端队列重点过滤运行 31 项通过、1 项回执 ID 复用用例等不到队列面板；不改代码与断言，单独复跑回执 ID 复用和接收后丢响应 2 项通过。较广的并行专项运行超时，降低并发后原范围 16 文件 845 项全部通过。保留初次失败，不据此判定超时根因。全部 26 个 Console 改动文件格式检查通过；24 个 TypeScript 文件的 lint 结果与 HEAD 对比无新增，原版两组测试的 66 项错误及 8 个警告仍在。
 - 工具交互在 Vite 开发版与无头 Chrome 上补验通过：隔离应用与模拟模型触发真实本地 Shell 工具，测试输入使用关闭审批的隔离设置。新版展开、收起详情仍只有一个控制入口，点击后服务端接受转后台，页面显示正在后台运行；原版工具控制可见，实际状态 GET 的 run_id 与创建轮次的响应头一致。冷启动的首次探针在导航时超时；复验使用预热缓存和独立端口，未修改业务代码。
 - 原版 Vite 刷新补验：普通会话不使用队列时在 5 秒内恢复历史。原来两个立即发送用例在预热开发服务上于刷新前撤除 Playwright 请求拦截（允许浏览器缓存，仍限制外部域名），其余操作和断言不变，2 项均通过。此为不同浏览器测试条件下的补验，首次拦截环境的 2 项超时保留，未确认唯一原因。
-- 完整 Console 首轮 806 文件，11559 通过、2 预期失败、1 失败。此次改动的工具及队列用例全部通过；未改动的 CronJobs JobDrawer 中，“accepts valid JSON and rejects malformed JSON for agent tasks”未在既有等待内找到 invalidJsonFormat，单文件原样复跑 30 项通过，未修改定时任务模块或用例。5.5、5.6 的修复与专项验收通过，已执行 5.4 的复验；第一轮全量仍有失败，5.4、6.5 保持未勾选，开始在不并行构建和浏览器测试的条件下复跑全量。
-- 本次临时证据在 copaw-tool-queue.BzANee 中：tool-final、backend、production-build-serial、production-chrome、vite-chrome、vite-tool-warm、vite-legacy-reload、vite-legacy-cached-reload、queue-final、queue-id-retest、console-targeted-retest、console-full、crons-retest。红测保留在当前任务输出。
+- 完整 Console 首轮 806 文件，11559 通过、2 预期失败、1 失败。此次改动的工具及队列用例全部通过；未改动的 CronJobs JobDrawer 中，“accepts valid JSON and rejects malformed JSON for agent tasks”未在既有等待内找到 invalidJsonFormat，单文件原样复跑 30 项通过，未修改定时任务模块或用例。
+- 最终在不并行构建和浏览器测试的条件下运行 `npm --prefix console run test:run -- --maxWorkers=4 --silent=true --no-color --reporter=dot`，退出码 0，806 文件全部通过，11560 项通过、2 项预期失败，无非预期失败，耗时 393.13 秒。两次全量之间未修改测试阈值、断言或跳过条件。结合相关前后端、类型检查、生产构建以及双版 Chrome 结果，5.4、6.5 通过；保留首轮失败、开发版复验条件和未实测的设备与网络边界。业务改动未提交，本计划未归档。
+- 本次临时证据在 copaw-tool-queue.BzANee 中：tool-final、backend、production-build-serial、production-chrome、vite-chrome、vite-tool-warm、vite-legacy-reload、vite-legacy-cached-reload、queue-final、queue-id-retest、console-targeted-retest、console-full、crons-retest、console-full-isolated。红测保留在当前任务输出。
 
 ## 发送区对齐 main 2026-12-29
 
