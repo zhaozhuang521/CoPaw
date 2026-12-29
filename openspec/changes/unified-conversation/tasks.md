@@ -257,6 +257,12 @@
 - 类型检查、生产构建（含 Monaco 样式与首屏预算）、定向 ESLint、差异检查通过。两处模型文件格式提示在原始 HEAD 亦存在，未进行无关整理。临时证据目录 `copaw-814-resume.TgtnuJ` 留存 `boundary-red.log`、`boundary-dev.log`、`chrome-final.log`、`console-concurrent.log`、`console-serial.log` 与 `build-final.log`，不入库。
 - 8.14 隔离验收完成；真实部署性能、实体触屏及其他既有待验项不因本记录关闭。
 
+#### 2026-12-29 · 8.14 提交后复核
+
+- 复核前后 PR #9425 与本地 unified-conversation-followup 均为 `ad5c99bf140ce59cd230d117bb4e214eabdb93b4`。从该提交重新执行 Vite production 构建，独立输出；对 conversation、ChatNext、conversation-host 运行 Vitest（maxWorkers=2），61 文件 1,473 项全过，提交差异检查通过。
+- macOS Chrome 159，重放 §867 同一隔离脚本并增加 53、54、55 轮，32/32 通过。01 四种故障各两次续接且不重发输入，离线无新增请求。02 九种长度均有序，首末边界和正文 002 正确。03 两宽度 × 两种返回操作追加后均为 0 px。04 明确确认恰好一次 PUT，取消及跨会话迟到确认零次。05 十行九换行，06 首轮、中间轮、再次分叉与分页导航，07 三条删除路径均通过。
+- 另用同一生产包执行仓内六行／七行折叠测试（1366、390）及四项 Playwright 请求拦截对照，6/6 通过。浏览器连接重置和 HTTP 503 自动恢复，403 或运行 ID 改变后观察 3 秒无误续接。故障、分页目录和模型保存使用模拟，真实隔离后端接本地模型替身，未验证现场重启、计费或实体触屏。临时证据目录 `uc814-check.z38CJY` 的 build.log、tests.log、chrome.log 不入库。此次复核未改业务代码。
+
 ## 9. 新版会话连续性与消息导航
 
 - [x] 9.1 复现慢切换、取消、后退、连续跳转及发送竞争，补齐目标反馈、重试和过期操作保护，验证空闲与运行中会话。
