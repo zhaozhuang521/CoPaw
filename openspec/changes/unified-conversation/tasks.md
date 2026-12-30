@@ -902,9 +902,15 @@ Chrome 159.0.8154.113 在隔离上下文只读复验同一历史会话，1440/39
 
 ### 8.17 排队回执与并发编辑（§8.15 补充）
 
-基线 unified-conversation-followup @ aecb4e2b1。复审中 Chromium 模拟 A 丢响应、B 延迟，两次观察到第三次提交查询旧 A 回执并清空输入，仅发出两个 POST。待确认后实施。
+基线 unified-conversation-followup @ aecb4e2b1。复审中 Chromium 模拟 A 丢响应、B 延迟，两次观察到第三次提交查询旧 A 回执并清空输入，仅发出两个 POST。已确认实施。
 
-- [ ] 8.17.1 在 Playwright 现有排队场景增加可控延迟，先验证旧实现失败，核对 B 返回后的输入和三次提交正文、ID。
-- [ ] 8.17.2 在有效排队成功时结束旧提交周期并保留并发编辑，补测存储清理、失败保留、跨会话隔离与迟到回执。
-- [ ] 8.17.3 复跑 Chromium 新旧排队及刷新场景、受影响单测、类型、格式和差异检查，区分模拟与实服证据。
-- [ ] 8.17.4 验证通过后仅提交本次修复与测试，推送 PR #9425 分支，核实远端并同步验收交接。
+- [x] 8.17.1 在 Playwright 现有排队场景增加可控延迟，先验证旧实现失败，核对 B 返回后的输入和三次提交正文、ID。
+- [x] 8.17.2 在有效排队成功时结束旧提交周期并保留并发编辑，补测存储清理、失败保留、跨会话隔离与迟到回执。
+- [x] 8.17.3 复跑 Chromium 新旧排队及刷新场景、受影响单测、类型、格式和差异检查，区分模拟与实服证据。
+- [x] 8.17.4 验证通过后仅提交本次修复与测试，推送 PR #9425 分支，核实远端并同步验收交接。
+
+#### 2026-12-30 · 8.17 验收与交接
+
+- macOS、Vite、隔离工作目录及 Chromium 模拟接口。修复前 editing 用例仅观察到 A、B 并查询旧 A，正文序列断言失败。修复后 B 成功保留并发输入，A、B、A 三次 POST 的 ID 各异，无旧 A 查询。拒绝与断网均保留原 A 回执查询。test_chat_next_continuity.py 中 queue_retry_identity、draft_refresh、draft_keyup 共 9/9 通过，报告 e2e/reports/test-report-20261230_104233.md。Vite 无后端，预置技能和文件返回 500，模拟用例不依赖这些数据。
+- Console Vitest 运行 src/features/conversation、src/pages/ChatNext、src/api/config.test.ts，62 文件 1494/1494。覆盖选区保留、附件确认清理、不同会话与旧草稿隔离。tsc -b、ESLint、Prettier、适用 pre-commit 及差异检查通过。
+- 业务提交 96134aa2a 已核实与远端 unified-conversation-followup 和 PR #9425 HEAD 一致。真实部署未验，后续关注远端 CI。
