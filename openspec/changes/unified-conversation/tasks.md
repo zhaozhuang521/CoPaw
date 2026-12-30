@@ -885,3 +885,11 @@ Chrome 159.0.8154.113 在隔离上下文只读复验同一历史会话，1440/39
 - macOS，隔离目录，Vite 与 Playwright Chromium，模拟接口中断首个排队响应。旧实现刷新后发出两个不同 ID，A → B → A 仅发出两个不同 ID，两例均失败。修复后刷新命中回执仅一次 POST，未命中两次 POST 同 ID，新草稿三次 POST 三个 ID。连同草稿选择和刷新，6/6 通过。证据见 e2e/tests/test_chat_next_continuity.py，运行报告 test-report-20261230_102451.md 和 test-report-20261230_102638.md 留在本地 e2e/reports。
 - Console 下 Vitest 运行 src/features/conversation、src/pages/ChatNext、src/api/config.test.ts，62 文件 1493 项通过。tsc -b、受影响文件 ESLint、Prettier、pre-commit 适用检查、git diff --check 均通过。
 - 业务提交 70b3c3162 已核实与远端分支及 PR #9425 HEAD 一致。文本排队记录在同标签页恢复，附件只在内存匹配。存储不可用时仅保证页内重试。未验证真实部署和服务端重启，后续关注远端 CI。
+
+### 8.16 矮窗口历史导航按钮重叠
+
+基线 unified-conversation-followup @ 70b3c3162。用户提供的截图记录 1366×504 和 1366×508 分别重叠 22.4px、18.4px，四次中心点击均误跳。待确认后独立复现。
+
+- [ ] 8.16.1 用 60 轮模拟历史在两档高度定位首轮，记录修复前矩形交集、中心命中和实际点击结果，补 Playwright 回归。
+- [ ] 8.16.2 两入口共存时为返回最新保留独立空间，验证滚动、分页锚点、加载状态及最后一页切换，保持单按钮行为。
+- [ ] 8.16.3 在两档矮窗口、常规桌面和窄屏复测，覆盖动态缩放、中英文、深浅主题及键盘焦点。断言零重叠、坐标点击仅分页、返回最新可达第 60 轮。运行受影响测试、类型和差异检查，记录证据。
