@@ -914,3 +914,16 @@ Chrome 159.0.8154.113 在隔离上下文只读复验同一历史会话，1440/39
 - macOS、Vite、隔离工作目录及 Chromium 模拟接口。修复前 editing 用例仅观察到 A、B 并查询旧 A，正文序列断言失败。修复后 B 成功保留并发输入，A、B、A 三次 POST 的 ID 各异，无旧 A 查询。拒绝与断网均保留原 A 回执查询。test_chat_next_continuity.py 中 queue_retry_identity、draft_refresh、draft_keyup 共 9/9 通过，报告 e2e/reports/test-report-20261230_104233.md。Vite 无后端，预置技能和文件返回 500，模拟用例不依赖这些数据。
 - Console Vitest 运行 src/features/conversation、src/pages/ChatNext、src/api/config.test.ts，62 文件 1494/1494。覆盖选区保留、附件确认清理、不同会话与旧草稿隔离。tsc -b、ESLint、Prettier、适用 pre-commit 及差异检查通过。
 - 业务提交 96134aa2a 已核实与远端 unified-conversation-followup 和 PR #9425 HEAD 一致。真实部署未验，后续关注远端 CI。
+
+## 8.18 PR #9425 评审修复
+
+- [ ] 8.18.1 Chromium 拦截响应头前停止并模拟 503，后端验证 A 可停、后继 B 不受影响。
+- [ ] 8.18.2 模拟追加断网、空回执、刷新和迟到确认，验证手动恢复、放弃、切换版本及不重复发送。
+- [ ] 8.18.3 同轮重复 ID 并发测试覆盖独立控制、逆序结束、通知和旧接口 404/409。
+- [ ] 8.18.4 验证 /tools、/tool-bg、/tool-cancel 同聊天可用、跨聊天拒绝。
+- [ ] 8.18.5 验证 IM 回传绑定、回传异常、忙时保留草稿及普通 Console 回归。真实渠道与模拟分开记录。
+- [ ] 8.18.6 补齐 TaskStop 解析并测试合法、缺失及歧义上下文。
+- [ ] 8.18.7 验证退出、账号及服务目标切换清理待确认输入，迟到响应不得回写。
+- [ ] 8.18.8 恢复 9 个被嵌套的测试，核对 pytest 收集和可信宿主字段、伪造客户端参数断言。
+- [ ] 8.18.9 收窄重连 Mock，验证空草稿仅停止、有草稿双按钮及清空恢复，复跑连续性和冒烟测试。
+- [ ] 8.18.10 先记录失败基线，再复跑相关 pytest、Vitest、类型检查及构建，分列本地结果、真实部署限制和远端 CI。
