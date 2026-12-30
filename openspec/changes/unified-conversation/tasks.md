@@ -283,6 +283,8 @@
 
 ### 9.7 验收与交接
 
+- 后续交付：用户授权后已将修复和回归测试提交为 5334110da 并推送 unified-conversation-followup，远端分支和 PR #9425 HEAD 一致。推送后 Checks 已启动，尚无最终结论。
+
 - 用户批准上述修复、回归和 Chrome 验证。unified-conversation-followup 基线 5cbd76071，activation.ts 与 ChatNext.test.tsx 本地未提交。首次四组跨会话测试在启用真实草稿恢复后均失败。仅提升 Map 生命周期时，运行中 Chrome 仍提交两次，首次 AUTO、重试审批设置未加载。新增定向红测后从匹配键排除审批等级，保持提交参数逻辑。
 - macOS，console 下 vitest run ChatNext.test.tsx 114 项通过；inputDraft、conversation、ConversationComposer、copyHistory、useSteerSync、sdkSessionLifecycle.integration 六文件 244 项通过。修改文件 ESLint、Prettier、git diff --check 和 npm run build 通过。未跑全量。
 - 本机构建与隔离后端，Chrome 159.0.8154.113，模型用本地替身。Ctrl+Enter 后代理等待真实受理，再中断客户端响应，切 B 返回 A，确认草稿恢复并立即重试。空闲 started、运行中 followup_queued 两组均仅一次提交，重试查原 ID 得 pending，草稿清空。运行中另查服务端队列仅一条且 ID 一致，后续队列轮询正常。未验证线上部署、刷新或跨标签页。下一步由用户决定业务提交。
