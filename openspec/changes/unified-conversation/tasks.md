@@ -279,7 +279,13 @@
 - [x] 9.5 映射并执行原版 24 项对应的新版 Chromium 场景，保留原版对照，逐项记录环境和失败复验。补测草稿与指令，覆盖桌面、窄屏、深浅主题、中英及翻译键。
 - [x] 9.6 复跑受影响测试、类型检查、生产构建和差异检查，记录验收及未覆盖项，不代签既有现场任务。
 
-- [ ] 9.7 修复跨会话追加重试身份，覆盖已受理、查无记录、查询失败、会话隔离、成功后同文和在途切换，用 Chrome 复验请求次数及原标识。
+- [x] 9.7 修复跨会话追加重试身份，覆盖已受理、查无记录、查询失败、会话隔离、成功后同文和在途切换，用 Chrome 复验请求次数及原标识。
+
+### 9.7 验收与交接
+
+- 用户批准上述修复、回归和 Chrome 验证。unified-conversation-followup 基线 5cbd76071，activation.ts 与 ChatNext.test.tsx 本地未提交。首次四组跨会话测试在启用真实草稿恢复后均失败。仅提升 Map 生命周期时，运行中 Chrome 仍提交两次，首次 AUTO、重试审批设置未加载。新增定向红测后从匹配键排除审批等级，保持提交参数逻辑。
+- macOS，console 下 vitest run ChatNext.test.tsx 114 项通过；inputDraft、conversation、ConversationComposer、copyHistory、useSteerSync、sdkSessionLifecycle.integration 六文件 244 项通过。修改文件 ESLint、Prettier、git diff --check 和 npm run build 通过。未跑全量。
+- 本机构建与隔离后端，Chrome 159.0.8154.113，模型用本地替身。Ctrl+Enter 后代理等待真实受理，再中断客户端响应，切 B 返回 A，确认草稿恢复并立即重试。空闲 started、运行中 followup_queued 两组均仅一次提交，重试查原 ID 得 pending，草稿清空。运行中另查服务端队列仅一条且 ID 一致，后续队列轮询正常。未验证线上部署、刷新或跨标签页。下一步由用户决定业务提交。
 
 ## 续验记录
 
