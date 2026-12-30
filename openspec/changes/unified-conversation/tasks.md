@@ -951,3 +951,5 @@ Chrome 159.0.8154.113 在隔离上下文只读复验同一历史会话，1440/39
 - 8.19.1 基线 e6f86c8ce：Vitest checks history 两例均失败。独立 Chrome、Vite 和隔离后端，模型为本机流式替身，注入空回执；两轮同文不同 ID，第二轮仅提交一次，历史 ID 与排队 ID 一致且 completed，刷新前后都显示 Send failed。无法据此断定原截图的 ID 相同。首次浏览器脚本代理未命中，在非隔离默认工作区新建了一次测试对话，未删除；已改用独立端口白名单及模型断言。
 - 8.19.2 unified-conversation-followup / e6f86c8ce 工作树：chatRunLifecycle 合并同 Agent 回执缺失的近期历史核对，messageQueueStore 不再仅凭用户回显清除宿主输入。Vitest 生命周期、ChatNext、队列面板及会话相关 7 文件 376 通过，另队列存储、跨标签和锁 3 文件 126 通过。覆盖 404、空回执、延迟完成、同文不同 ID、503、撤回、取消查询、明确失败。tsc --noEmit -p tsconfig.app.json、改动文件 ESLint、git diff --check 通过。
 - 8.19.3 macOS Chrome + Playwright，独立 Vite、隔离 QwenPaw 后端和本地 OpenAI 兼容流式替身。在新聊天发送 200，出流期间 Ctrl+Enter 再排入 200。正常回执与持续注入 null 各一轮，均轮询 8 次，第二条仅提交一次，两个不同 ID 的历史均 completed，第二条 ID 与队列一致，刷新前后各有两条回复、无队列及失败提示。脚本曾误选侧栏旧标题和计入自动标题，改为匹配当前流并限定正文后通过。未调用真实云模型做隔离验收，未核实原截图失败项 ID，未迁移既有失败记录；历史长期不可用或超出近期窗口时保持待确认。业务改动未提交。
+
+- 8.19 交接更新：业务提交 bb2e755dd 已推送并核实 origin/unified-conversation-followup，远端 CI 未核验。
